@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Surprise For You, Sister! ❤️</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fce7f3 0%, #fae8ff 50%, #f3e8ff 100%);
+      overflow-x: hidden;
+    }
+    .font-handwritten {
+      font-family: 'Caveat', cursive;
+    }
+    /* Floating hearts animation */
+    .heart-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUp 6s linear infinite;
+      z-index: 5;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    /* Pulsing gold effect */
+    .gold-glow {
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
+      animation: goldPulse 2s infinite alternate;
+    }
+    @keyframes goldPulse {
+      0% { box-shadow: 0 0 5px rgba(245, 158, 11, 0.4); }
+      100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.8); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative text-gray-800">
+
+  <!-- Background Music Control (Floating Action Button) -->
+  <div id="musicControl" class="fixed top-4 right-4 z-50 hidden">
+    <button onclick="toggleMusic()" id="musicBtn" class="bg-pink-500 hover:bg-pink-600 text-white p-3 rounded-full shadow-lg transition duration-300 flex items-center justify-center">
+      <svg id="musicIcon" class="w-6 h-6 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Floating Hearts Container -->
+  <div id="heartsContainer" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-grow flex items-center justify-center p-4 md:p-8 z-10">
+    <div class="max-w-md w-full bg-white/80 backdrop-blur-md rounded-3xl shadow-2xl p-6 md:p-8 border border-pink-100 relative overflow-hidden transition-all duration-500 min-h-[500px] flex flex-col justify-between">
+      
+      <!-- Decorative Top Arc -->
+      <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-pink-400 via-purple-400 to-amber-300"></div>
+
+      <!-- ================= SECTION 1: WELCOME SCREEN ================= -->
+      <div id="sec1" class="section-container flex flex-col items-center text-center justify-center py-6">
+        <!-- SVG Envelope / Gift Box Cover Illustration -->
+        <div class="w-48 h-48 mb-6 relative animate-bounce" style="animation-duration: 3s;">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <!-- Heart Balloon -->
+            <path d="M100,30 C120,5 160,5 170,35 C180,70 110,110 100,120 C90,110 20,70 30,35 C40,5 80,5 100,30 Z" fill="#ec4899" />
+            <!-- Box Base -->
+            <rect x="60" y="110" width="80" height="70" rx="8" fill="#a855f7" />
+            <!-- Box Lid -->
+            <rect x="50" y="100" width="100" height="20" rx="4" fill="#c084fc" />
+            <!-- Gift Ribbon Gold -->
+            <rect x="95" y="100" width="10" height="80" fill="#fbbf24" />
+            <!-- Ribbon Bow -->
+            <path d="M100,100 C80,80 70,100 100,100 C130,80 120,100 100,100 Z" fill="#fbbf24" />
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="text-4xl">🎁</span>
+          </div>
+        </div>
+
+        <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-purple-600 mb-2">
+          Hey Sister! ❤️
+        </h1>
+        <p class="text-lg text-gray-600 mb-6 font-medium">
+          Aapke liye ek chhota sa, pyaara sa surprise taiyar kiya hai!
+        </p>
+
+        <button onclick="startSurprise()" class="gold-glow bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold px-8 py-4 rounded-full shadow-lg transform hover:scale-105 transition duration-300 flex items-center gap-2">
+          <span>Start Surprise ✨</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+
+      <!-- ================= SECTION 2: MEMORY GALLERY ================= -->
+      <div id="sec2" class="section-container hidden flex-col items-center justify-between h-full py-2">
+        <div class="text-center mb-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-pink-500 bg-pink-100 px-3 py-1 rounded-full">Chapter 1: Memory Lane 📸</span>
+          <h2 class="text-2xl font-bold text-purple-800 mt-2">Humari Kuch Meethi Yaadein</h2>
+        </div>
+
+        <!-- Polaroid Container -->
+        <div class="w-full bg-white p-4 rounded-lg shadow-xl border border-gray-100 rotate-1 transform hover:rotate-0 transition-all duration-300 flex flex-col">
+          <!-- Illustration Box (Dynamic based on slide) -->
+          <div id="polaroidImg" class="w-full h-48 rounded bg-gradient-to-br from-pink-100 to-purple-100 flex items-center justify-center relative overflow-hidden">
+            <!-- Dynamic SVG content will insert here -->
+          </div>
+          <!-- Polaroid Caption -->
+          <div class="pt-4 pb-2 text-center">
+            <p id="polaroidCaption" class="font-handwritten text-2xl text-pink-600 font-bold">
+              Bachpan ki masti!
+            </p>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="flex items-center justify-between w-full mt-6 gap-4">
+          <button onclick="prevSlide()" class="bg-gray-200 hover:bg-pink-100 text-gray-700 hover:text-pink-600 p-3 rounded-full transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <span id="slideIndicator" class="text-sm font-semibold text-gray-500">1 / 5</span>
+          <button onclick="nextSlide()" class="bg-pink-500 hover:bg-pink-600 text-white p-3 rounded-full transition shadow-md">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <button onclick="goToSection(3)" class="mt-6 text-sm font-bold text-purple-600 flex items-center gap-1 hover:underline">
+          Aage Chalein 💖 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- ================= SECTION 3: SPECIAL MESSAGE ================= -->
+      <div id="sec3" class="section-container hidden flex-col items-center justify-between h-full py-2">
+        <div class="text-center mb-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-purple-500 bg-purple-100 px-3 py-1 rounded-full">Chapter 2: Heart to Heart 💕</span>
+          <h2 class="text-2xl font-bold text-pink-600 mt-2">Mere Dil Se Ek Baat...</h2>
+        </div>
+
+        <!-- Letter Envelope Box -->
+        <div class="w-full bg-amber-50/50 rounded-2xl p-5 border border-amber-200 shadow-inner my-4 min-h-[220px] flex flex-col justify-start relative">
+          <span class="absolute top-2 right-3 text-2xl opacity-60">✉️</span>
+          <!-- Dynamic Typing Text -->
+          <p id="typingText" class="font-handwritten text-xl leading-relaxed text-purple-950 font-semibold min-h-[140px]"></p>
+        </div>
+
+        <button onclick="goToSection(4)" id="nextBtn3" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold py-3 rounded-xl shadow-md hover:scale-[1.02] transition duration-300 flex items-center justify-center gap-2">
+          <span>Chalo Ek Game Khelte Hain! 🎮</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+
+      <div id="sec4" class="section-container hidden flex-col items-center justify-between h-full py-2">
+        <div class="text-center mb-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-500 bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Chapter 3: Fun Quiz 🎉</span>
+          <h2 class="text-2xl font-bold text-purple-800 mt-2">Dekhein Kitna Janti Ho Mujhe!</h2>
+        </div>
+
+        <!-- Quiz Body -->
+        <div class="w-full my-3">
+          <!-- Question Panel -->
+          <div class="bg-purple-50 rounded-xl p-4 mb-4 border border-purple-100">
+            <p id="quizQuestion" class="font-semibold text-purple-900 text-lg text-center">
+              Hamari sabse zyada ladaai kis baat par hoti hai?
+            </p>
+          </div>
+
+          <!-- Options Grid -->
+          <div id="quizOptions" class="grid grid-cols-1 gap-2">
+            <!-- Dynamic Buttons with click events -->
+          </div>
+        </div>
+
+        <!-- Feedback & Next Screen -->
+        <div id="quizFeedback" class="text-center font-bold text-pink-600 min-h-[24px] mb-2"></div>
+
+        <button id="quizNextBtn" onclick="nextQuizQuestion()" class="w-full hidden bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-xl transition duration-300">
+          Agla Sawaal 👉
+        </button>
+      </div>
+
+      <!-- ================= SECTION 5: MUSIC BOX SIMULATOR ================= -->
+      <div id="sec5" class="section-container hidden flex-col items-center justify-between h-full py-2">
+        <div class="text-center mb-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-red-500 bg-red-100 text-red-700 px-3 py-1 rounded-full">Chapter 4: Melody Box 🎵</span>
+          <h2 class="text-2xl font-bold text-pink-600 mt-2">Apni Dhun Khud Bajao</h2>
+          <p class="text-xs text-gray-500 mt-1">Niche diye keys par tap karke humari birthday / surprise tune bajao!</p>
+        </div>
+
+        <!-- Cute mini piano keys -->
+        <div class="w-full bg-purple-950 p-4 rounded-2xl shadow-xl border-4 border-amber-400 flex flex-col gap-4 my-2">
+          <!-- Small Sound Indicators -->
+          <div class="flex justify-between px-2">
+            <span class="text-[10px] text-amber-300 font-mono">🎹 SISTER CHIME CHORDS</span>
+            <span class="flex gap-1">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+              <span class="w-2 h-2 rounded-full bg-green-500"></span>
+            </span>
+          </div>
+
+          <!-- Keys Container -->
+          <div class="grid grid-cols-7 gap-1 h-36 bg-gray-900 p-1 rounded-lg">
+            <button onclick="playPianoNode('C4')" class="bg-white hover:bg-pink-100 active:bg-pink-200 text-gray-800 font-bold rounded-b-md flex items-end justify-center pb-2 text-xs transition duration-75">Sa <span class="text-[9px] text-gray-400 block">C</span></button>
+            <button onclick="playPianoNode('D4')" class="bg-white hover:bg-pink-100 active:bg-pink-200 text-gray-800 font-bold rounded-b-md flex items-end justify-center pb-2 text-xs transition duration-75">Re <span class="text-[9px] text-gray-400 block">D</span></button>
+            <button onclick="playPianoNode('E4')" class="bg-white hover:bg-pink-100 active:bg-pink-200 text-gray-800 font-bold rounded-b-md flex items-end justify-center pb-2 text-xs transition duration-75">Ga <span class="text-[9px] text-gray-400 block">E</span></button>
+            <button onclick="playPianoNode('F4')" class="bg-white hover:bg-pink-100 active:bg-pink-200 text-gray-800 font-bold rounded-b-md flex items-end justify-center pb-2 text-xs transition duration-75">Ma <span class="text-[9px] text-gray-400 block">F</span></button>
+            <button onclick="playPianoNode('G4')" class="bg-white hover:bg-pink-100 active:bg-pink-200 text-gray-800 font-bold rounded-b-md flex items-end justify-center pb-2 text-xs transition duration-75">Pa <span class="text-[9px] text-gray-400 block">G</span></button>
+            <button onclick="playPianoNode('A4')" class="bg-white hover:bg-pink-100 active:bg-pink-200 text-gray-800 font-bold rounded-b-md flex items-end justify-center pb-2 text-xs transition duration-75">Dha <span class="text-[9px] text-gray-400 block">A</span></button>
+            <button onclick="playPianoNode('B4')" class="bg-white hover:bg-pink-100 active:bg-pink-200 text-gray-800 font-bold rounded-b-md flex items-end justify-center pb-2 text-xs transition duration-75">Ni <span class="text-[9px] text-gray-400 block">B</span></button>
+          </div>
+
+          <!-- Simple Autoplay Melody Link -->
+          <div class="flex justify-center">
+            <button onclick="playSweetLullaby()" class="text-xs bg-amber-400 hover:bg-amber-500 text-purple-950 font-bold px-3 py-1.5 rounded-full flex items-center gap-1 transition">
+              <span>🪄 Auto Play Lullaby Melody</span>
+            </button>
+          </div>
+        </div>
+
+        <button onclick="goToSection(6)" class="w-full bg-gradient-to-r from-red-400 to-pink-500 text-white font-semibold py-3 rounded-xl shadow-md hover:scale-[1.01] transition mt-2">
+          Ab Final Surprise ki Baari! 🎁
+        </button>
+      </div>
+
+      <!-- ================= SECTION 6: COUNTDOWN SURPRISE ================= -->
+      <div id="sec6" class="section-container hidden flex-col items-center justify-center h-full py-6">
+        <h2 class="text-2xl font-bold text-purple-800 text-center mb-2">Final Surprise Loading...</h2>
+        <p class="text-gray-500 text-center mb-8">Apni aankhein band karne ke liye taiyar ho jao!</p>
+
+        <!-- Big Countdown Number -->
+        <div class="w-32 h-32 rounded-full border-4 border-dashed border-pink-500 flex items-center justify-center relative my-4">
+          <span id="countdownNumber" class="text-6xl font-extrabold text-pink-600 animate-ping absolute">5</span>
+          <span id="countdownNumberStatic" class="text-6xl font-extrabold text-pink-600">5</span>
+        </div>
+
+        <p class="text-sm font-semibold text-purple-600 animate-pulse mt-4">Just a few seconds remaining!</p>
+      </div>
+
+      <!-- ================= SECTION 7: FINAL SURPRISE PAGE ================= -->
+      <div id="sec7" class="section-container hidden flex-col items-center text-center justify-between h-full py-1">
+        
+        <!-- Fireworks Backdrop Canvas Inside container (absolute but index bottom) -->
+        <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full pointer-events-none rounded-3xl z-0"></canvas>
+
+        <div class="z-10 mt-2">
+          <!-- Spinning Cute Medal/Heart -->
+          <div class="inline-block relative">
+            <span class="text-6xl animate-bounce inline-block">👑</span>
+            <div class="absolute -top-1 -right-2 bg-yellow-400 text-purple-950 text-[10px] font-bold px-2 py-0.5 rounded-full rotate-12 shadow">BEST SISTER</div>
+          </div>
+          <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-amber-500 to-purple-600 mt-3 animate-pulse">
+            Thank You For Being The Best Sister! ❤️
+          </h2>
+          <p class="text-md text-purple-950 font-semibold mt-2 px-2">
+            Aap meri life ki sabse pyaari aur sabse supportive behna ho!
+          </p>
+        </div>
+
+        <!-- Custom Sibling SVG Frame -->
+        <div class="w-full max-w-[280px] bg-white/90 p-3 rounded-2xl shadow-xl border border-amber-300 my-4 z-10 transform rotate-1 hover:rotate-0 transition">
+          <svg viewBox="0 0 200 150" class="w-full h-auto">
+            <defs>
+              <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fae8ff" />
+                <stop offset="100%" stop-color="#fce7f3" />
+              </linearGradient>
+            </defs>
+            <rect width="200" height="150" rx="10" fill="url(#skyGrad)" />
+            <!-- Cute sibling avatars (simplified vectors) -->
+            <g transform="translate(10, 0)">
+              <!-- Sibling 1 -->
+              <circle cx="70" cy="80" r="18" fill="#fcd34d" />
+              <path d="M70,55 Q60,55 60,65 Q70,60 80,65 Q80,55 70,55 Z" fill="#78350f" />
+              <rect x="52" y="98" width="36" height="40" rx="10" fill="#ec4899" />
+              <!-- Sibling 2 -->
+              <circle cx="120" cy="85" r="16" fill="#fbcfe8" />
+              <path d="M120,62 Q105,62 108,72 Q120,68 132,72 Q135,62 120,62 Z" fill="#1e1b4b" />
+              <rect x="104" y="101" width="32" height="35" rx="8" fill="#a855f7" />
+              <!-- Giant Heart they both hold -->
+              <path d="M95,105 C100,100 105,100 105,105 C105,110 95,115 95,115 C95,115 85,110 85,105 C85,100 90,100 95,105 Z" fill="#ef4444" />
+            </g>
+          </svg>
+          <p class="font-handwritten text-xl text-pink-600 mt-2 font-bold">Forever Connected, Always United!</p>
+        </div>
+
+        <!-- Secret Star Button (Triggers handwritten letter) -->
+        <div class="w-full z-10">
+          <button onclick="revealSecretLetter()" class="gold-glow bg-gradient-to-r from-amber-400 to-yellow-500 text-purple-950 font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 mx-auto hover:scale-105 transition duration-300">
+            <span>✨ Tap To Open Secret Gift!</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ================= FOOTER / BRANDING ================= -->
+      <footer class="mt-4 text-center z-10">
+        <p class="text-[11px] text-gray-400 font-medium tracking-wide">
+          Made with ❤️ by Your Brother | Surprise Website
+        </p>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- ================= SECRET LETTER MODAL OVERLAY ================= -->
+  <div id="secretModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative border-2 border-amber-300 transform scale-95 transition-all duration-300">
+      <button onclick="closeSecretLetter()" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 font-bold text-xl">✕</button>
+      
+      <div class="text-center">
+        <span class="text-4xl">💌</span>
+        <h3 class="text-2xl font-bold font-handwritten text-purple-800 mt-1">Sabae Pyari Di ke Liye...</h3>
+      </div>
+
+      <div class="bg-amber-50 p-4 rounded-xl border border-amber-100 my-4 text-sm text-gray-700 leading-relaxed font-handwritten text-lg">
+        <p class="mb-2">Dearest Sister,</p>
+        <p class="mb-2">Aap hamesha mere saath khadi rehti ho, chahe kitni bhi mushkil ho. Jab bhi main udaas hota hoon, aapka ek chhota sa mazaak mera din bana deta hai.</p>
+        <p class="mb-2">Bhale hi hum dher saari ladaai karte hain aur main aapko pareshan karta hoon, lekin aapke jaisi sister milna sach mein naseeb ki baat hai.</p>
+        <p>Hamesha aise hi muskurati raho! <br><span class="font-bold text-pink-600">- Aapka Pyara Bhai ❤️</span></p>
+      </div>
+
+      <button onclick="closeSecretLetter()" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2.5 rounded-xl">
+        Close with a Smile 😊
+      </button>
+    </div>
+  </div>
+
+  <!-- Audio Synthesis Script (Web Audio API) -->
+  <script>
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let melodyTimer = null;
+
+    // Helper to initialize audio context
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    // Synthesize a cool beep/chime tone
+    function playTone(freq, duration, type = 'sine') {
+      try {
+        initAudio();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        // Gentle volume curve
+        gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        console.log("Audio play error", e);
+      }
+    }
+
+    // Gentle musical key frequencies
+    const NOTES = {
+      'C4': 261.63,
+      'D4': 293.66,
+      'E4': 329.63,
+      'F4': 349.23,
+      'G4': 392.00,
+      'A4': 440.00,
+      'B4': 493.88,
+      'C5': 523.25,
+      'E5': 659.25,
+      'G5': 783.99
+    };
+
+    function playPianoNode(note) {
+      if (NOTES[note]) {
+        playTone(NOTES[note], 0.6, 'triangle');
+      }
+    }
+
+    // Sibling sweet looping melody (using clean synthesized arpeggio)
+    function playBackgroundMelodyLoop() {
+      const notes = [
+        'C4', 'E4', 'G4', 'C5', 'E4', 'G4', 'C5',
+        'D4', 'F4', 'A4', 'C5', 'F4', 'A4', 'C5',
+        'E4', 'G4', 'B4', 'E5', 'G4', 'B4', 'E5',
+        'F4', 'A4', 'C5', 'F5', 'A4', 'C5', 'F5'
+      ];
+      let step = 0;
+
+      function playStep() {
+        if (!isMusicPlaying) return;
+        const currentNote = notes[step % notes.length];
+        playTone(NOTES[currentNote], 0.8, 'sine');
+        step++;
+        melodyTimer = setTimeout(playStep, 500); // 120 bpm eighth notes approx
+      }
+
+      playStep();
+    }
+
+    function toggleMusic() {
+      initAudio();
+      const musicBtn = document.getElementById('musicBtn');
+      const musicIcon = document.getElementById('musicIcon');
+      
+      if (isMusicPlaying) {
+        isMusicPlaying = false;
+        clearTimeout(melodyTimer);
+        musicIcon.classList.remove('animate-spin-slow');
+        musicBtn.classList.remove('bg-pink-600');
+        musicBtn.classList.add('bg-pink-500');
+      } else {
+        isMusicPlaying = true;
+        playBackgroundMelodyLoop();
+        musicIcon.classList.add('animate-spin-slow');
+        musicBtn.classList.remove('bg-pink-500');
+        musicBtn.classList.add('bg-pink-600');
+      }
+    }
+
+    function playSweetLullaby() {
+      // Plays a beautiful quick sparkling melody
+      const melody = ['E4', 'G4', 'A4', 'C5', 'A4', 'C5', 'E5'];
+      melody.forEach((note, index) => {
+        setTimeout(() => {
+          playTone(NOTES[note], 1.2, 'triangle');
+        }, index * 250);
+      });
+    }
+  </script>
+
+  <!-- Navigation, Gallery, Quiz, and Canvas Fireworks Engine -->
+  <script>
+    // Create decorative floating hearts dynamically
+    function createFloatingHeart() {
+      const container = document.getElementById('heartsContainer');
+      const heart = document.createElement('div');
+      heart.className = 'heart-particle';
+      
+      // Random heart designs & sizes
+      const heartSVGs = [
+        `<svg class="w-6 h-6 text-pink-400 fill-current opacity-70" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+        `<svg class="w-4 h-4 text-purple-400 fill-current opacity-60" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+        `<svg class="w-8 h-8 text-rose-300 fill-current opacity-50" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+        `<svg class="w-5 h-5 text-amber-300 fill-current opacity-60" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9" /></svg>`
+      ];
+      
+      heart.innerHTML = heartSVGs[Math.floor(Math.random() * heartSVGs.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's'; // Between 4s and 7s
+      heart.style.top = '100vh';
+      
+      container.appendChild(heart);
+      
+      // Cleanup
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    // Keep generating floating decorations
+    setInterval(createFloatingHeart, 600);
+
+    // Dynamic Step Navigation
+    function goToSection(sectionNum) {
+      document.querySelectorAll('.section-container').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`sec${sectionNum}`).classList.remove('hidden');
+      document.getElementById(`sec${sectionNum}`).classList.add('flex');
+      
+      // Handle Specific Initializations
+      if (sectionNum === 3) {
+        startTypingMessage();
+      } else if (sectionNum === 6) {
+        startCountdown();
+      } else if (sectionNum === 7) {
+        startFireworks();
+      }
+    }
+
+    function startSurprise() {
+      // Initialize sound system
+      initAudio();
+      // Auto-play ambient background chime melody
+      toggleMusic();
+      // Go to Gallery
+      goToSection(2);
+    }
+
+    // ================= DYNAMIC SLIDESHOW SYSTEM =================
+    const galleryData = [
+      {
+        svg: `<svg viewBox="0 0 200 200" class="w-36 h-36">
+                <!-- Two cute kids fighting over a big TV Remote -->
+                <circle cx="100" cy="100" r="80" fill="#fbcfe8" />
+                <rect x="85" y="60" width="30" height="80" rx="6" fill="#1e293b" />
+                <circle cx="100" cy="75" r="5" fill="#ef4444" />
+                <circle cx="100" cy="95" r="4" fill="#fbbf24" />
+                <circle cx="100" cy="115" r="4" fill="#10b981" />
+                <text x="100" y="170" text-anchor="middle" font-size="12" fill="#475569" font-weight="bold">📺 Remote Fight!</text>
+              </svg>`,
+        caption: "Aadha din toh TV remote ke liye jhagadne me nikalta tha! 📺"
+      },
+      {
+        svg: `<svg viewBox="0 0 200 200" class="w-36 h-36">
+                <!-- Big birthday cake with candle -->
+                <circle cx="100" cy="100" r="80" fill="#fef08a" />
+                <rect x="60" y="110" width="80" height="40" fill="#ec4899" rx="4" />
+                <rect x="70" y="85" width="60" height="25" fill="#f472b6" rx="4" />
+                <!-- Candle -->
+                <rect x="97" y="60" width="6" height="25" fill="#fbbf24" />
+                <!-- Flame -->
+                <path d="M100,45 C103,50 103,55 100,60 C97,55 97,50 100,45 Z" fill="#f97316" />
+                <text x="100" y="170" text-anchor="middle" font-size="12" fill="#78350f" font-weight="bold">🍰 Cake Stealer!</text>
+              </svg>`,
+        caption: "Mera birthday cake pehle khane ka record hamesha aapka hi hota hai!"
+      },
+      {
+        svg: `<svg viewBox="0 0 200 200" class="w-36 h-36">
+                <!-- Two holding hands outline / coffee cups -->
+                <circle cx="100" cy="100" r="80" fill="#fed7aa" />
+                <rect x="65" y="80" width="30" height="40" rx="5" fill="#c2410c" />
+                <path d="M65,90 Q50,90 50,100 Q50,110 65,110" stroke="#c2410c" stroke-width="4" fill="none" />
+                <rect x="105" y="80" width="30" height="40" rx="5" fill="#a21caf" />
+                <path d="M135,90 Q150,90 150,100 Q150,110 135,110" stroke="#a21caf" stroke-width="4" fill="none" />
+                <!-- Heart in between -->
+                <path d="M100,65 C103,60 108,60 108,65 C108,70 100,75 100,75 C100,75 92,70 92,65 C92,60 97,60 100,65 Z" fill="#ef4444" />
+                <text x="100" y="170" text-anchor="middle" font-size="12" fill="#7c2d12" font-weight="bold">☕ Secret Gossips</text>
+              </svg>`,
+        caption: "Late-night gossips aur chai jiske bina humari baatein khatam nahi hotin."
+      },
+      {
+        svg: `<svg viewBox="0 0 200 200" class="w-36 h-36">
+              
+              
+           <!-- Cute diploma / trophy -->
+                <circle cx="100" cy="100" r="80" fill="#ddd6fe" />
+                <path d="M70,70 L130,70 L120,110 L80,110 Z" fill="#d97706" />
+                <path d="M60,80 Q50,80 50,90 Q50,100 65,100" stroke="#d97706" stroke-width="4" fill="none" />
+                <path d="M140,80 Q150,80 150,90 Q150,100 135,100" stroke="#d97706" stroke-width="4" fill="none" />
+                <rect x="90" y="110" width="20" height="25" fill="#b45309" />
+                <rect x="75" y="130" width="50" height="10" rx="2" fill="#78350f" />
+                <text x="100" y="170" text-anchor="middle" font-size="12" fill="#2e1065" font-weight="bold">🏆 My Pride!</text>
+              </svg>`,
+        caption: "Aapki har ek badi success par sabse zyada proud hone wala main hoon! ⭐"
+      },
+      {
+        svg: `<svg viewBox="0 0 200 200" class="w-36 h-36">
+                <!-- Glowing Shield / Star Protection -->
+                <circle cx="100" cy="100" r="80" fill="#ccfbf1" />
+                <path d="M100,50 L140,70 L140,110 Q100,150 100,150 Q100,150 60,110 L60,70 Z" fill="#0d9488" />
+                <path d="M100,60 C105,50 115,50 115,60 C115,70 100,80 100,80 C100,80 85,70 85,60 C85,50 95,50 100,60 Z" fill="#f43f5e" />
+                <text x="100" y="170" text-anchor="middle" font-size="12" fill="#115e59" font-weight="bold">🛡️ Shield Support</text>
+              </svg>`,
+        caption: "Kch bhi gadbad ho jaye, mujhe pata hota hai aap mujhe bachalo gi!"
+      }
+    ];
+
+    let currentSlide = 0;
+
+    function renderSlide() {
+      const slide = galleryData[currentSlide];
+      document.getElementById('polaroidImg').innerHTML = slide.svg;
+      document.getElementById('polaroidCaption').innerText = slide.caption;
+      document.getElementById('slideIndicator').innerText = `${currentSlide + 1} / ${galleryData.length}`;
+    }
+
+    function nextSlide() {
+      playTone(440, 0.1, 'sine');
+      currentSlide = (currentSlide + 1) % galleryData.length;
+      renderSlide();
+    }
+
+    function prevSlide() {
+      playTone(380, 0.1, 'sine');
+      currentSlide = (currentSlide - 1 + galleryData.length) % galleryData.length;
+      renderSlide();
+    }
+
+    // Initialize first slide on load
+    renderSlide();
+
+
+    // ================= TYPING MESSAGE ANIMATION =================
+    const letterMessage = "Di, aap mere liye sirf ek behen nahi, balki meri sabse achhi dost aur mentor ho. Jab bhi main life me confuse hota hoon, aapka ek simple solution meri saari tension dur kar deta hai. Thank you so much hamesha mera sath dene ke liye aur mere bad jokes par bhi thoda sa hasne ke liye! You are truly the most supportive sibling ever. ❤️";
+    let typeIndex = 0;
+    
+    function startTypingMessage() {
+      document.getElementById('typingText').innerHTML = "";
+      typeIndex = 0;
+      typeWriter();
+    }
+
+    function typeWriter() {
+      if (typeIndex < letterMessage.length) {
+        document.getElementById('typingText').innerHTML += letterMessage.charAt(typeIndex);
+        typeIndex++;
+        // Play very soft random keyboard ticking sounds
+        if (Math.random() > 0.6) {
+          playTone(600 + Math.random() * 200, 0.02, 'triangle');
+        }
+        setTimeout(typeWriter, 50);
+      }
+    }
+
+
+    // ================= QUIZ ENGINE =================
+    const quizData = [
+      {
+        question: "Humari sabse zyada fight kis cheez par hoti hai?",
+        options: ["TV Remote / Mobile 📺", "Khana steal karne par 🍕", "Sone ki jagah par 🛏️", "Bina wajah hi maza aane par! 😂"],
+        correct: 3 // Funny answer, everything can be valid but let's make it the funniest
+      },
+      {
+        question: "Jab aap gussa hoti hain, toh main kya karta hoon?",
+        options: ["Ghar se bhaag jata hoon 🏃‍♂️", "Pyaara sa face banake manata hoon 🥺", "Aur zyada tang karta hoon 😜", "Chocolate offer karta hoon 🍫"],
+        correct: 1
+      },
+      {
+        question: "Humare pure khandan me sabse pyari sister kaun hai?",
+        options: ["Aap (No doubt!) 👑", "Pata nahi 🤔", "Padosi wali 🤫", "Koi bhi nahi 😂"],
+        correct: 0
+      }
+    ];
+
+    let currentQuestionIdx = 0;
+
+    function renderQuiz() {
+      const q = quizData[currentQuestionIdx];
+      document.getElementById('quizQuestion').innerText = q.question;
+      document.getElementById('quizFeedback').innerText = "";
+      document.getElementById('quizNextBtn').classList.add('hidden');
+
+      const optionsDiv = document.getElementById('quizOptions');
+      optionsDiv.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left bg-white border-2 border-purple-100 hover:border-purple-300 active:bg-purple-100 p-3.5 rounded-xl transition font-semibold text-gray-700 flex items-center justify-between";
+        btn.innerHTML = `<span>${opt}</span> <span class="text-sm opacity-30">⭐</span>`;
+        btn.onclick = () => checkQuizAnswer(idx, btn);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkQuizAnswer(selectedIdx, buttonElement) {
+      const q = quizData[currentQuestionIdx];
+      const feedback = document.getElementById('quizFeedback');
+      
+      // Disable all buttons in option container so they can't multi-select
+      const buttons = document.getElementById('quizOptions').querySelectorAll('button');
+      buttons.forEach(b => b.disabled = true);
+
+      if (selectedIdx === q.correct) {
+        buttonElement.classList.remove('border-purple-100');
+        buttonElement.classList.add('border-green-500', 'bg-green-50');
+        feedback.innerText = "Sahi Jawab! Aap toh champion ho! 🎉";
+        feedback.className = "text-center font-bold text-green-600 min-h-[24px] mb-2";
+        
+        // Trigger high-quality colorful confetti shower
+        confetti({
+          particleCount: 80,
+          spread: 60,
+          origin: { y: 0.8 }
+        });
+        
+        // Success sound chime
+        playTone(523.25, 0.1, 'sine');
+        setTimeout(() => playTone(659.25, 0.1, 'sine'), 100);
+        setTimeout(() => playTone(783.99, 0.3, 'sine'), 200);
+
+      } else {
+        buttonElement.classList.remove('border-purple-100');
+        buttonElement.classList.add('border-red-400', 'bg-red-50');
+        feedback.innerText = "Arre re! Galat, par phir bhi aap cute ho! 😂";
+        feedback.className = "text-center font-bold text-red-500 min-h-[24px] mb-2";
+        
+        // Wrong sound buzz
+        playTone(180, 0.4, 'sawtooth');
+      }
+
+      document.getElementById('quizNextBtn').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      currentQuestionIdx++;
+      if (currentQuestionIdx < quizData.length) {
+        renderQuiz();
+      } else {
+        // Quiz complete -> Go to section 5 (Music Box)
+        goToSection(5);
+      }
+    }
+
+    // Load initial quiz state
+    renderQuiz();
+
+
+    // ================= COUNTDOWN ENGINE =================
+    function startCountdown() {
+      let count = 5;
+      const countdownEl = document.getElementById('countdownNumber');
+      const countdownStaticEl = document.getElementById('countdownNumberStatic');
+      
+      const interval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          countdownEl.innerText = count;
+          countdownStaticEl.innerText = count;
+          // Play countdown tick sound
+          playTone(800, 0.05, 'sine');
+          
+          // Re-trigger visual pop animation
+          countdownEl.classList.remove('animate-ping');
+          void countdownEl.offsetWidth; // Force reflow
+          countdownEl.classList.add('animate-ping');
+        } else {
+          clearInterval(interval);
+          // Play final explosion transition sounds
+          playTone(400, 0.1, 'sawtooth');
+          setTimeout(() => playTone(200, 0.5, 'triangle'), 100);
+          goToSection(7);
+        }
+      }, 1000);
+    }
+
+
+    // ================= FIREWORKS CANVAS SYSTEM =================
+    let canvas, ctx;
+    let particles = [];
+    let animationId = null;
+
+    function startFireworks() {
+      canvas = document.getElementById('fireworksCanvas');
+      ctx = canvas.getContext('2d');
+      resizeCanvas();
+      
+      window.addEventListener('resize', resizeCanvas);
+      
+      // Infinite automatic firework launches
+      fireworksLoop();
+      
+      // Also, clicking on the final screen launches a custom firework!
+      document.getElementById('sec7').addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        createFirework(x, y);
+        // Play pop sound
+        playTone(300 + Math.random() * 500, 0.2, 'triangle');
+      });
+
+      // Show floating musical background controls globally
+      document.getElementById('musicControl').classList.remove('hidden');
+    }
+
+    function resizeCanvas() {
+      if (canvas) {
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
+      }
+    }
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.velocity = {
+          x: (Math.random() - 0.5) * 8,
+          y: (Math.random() - 0.5) * 8
+        };
+        this.alpha = 1;
+        this.decay = Math.random() * 0.02 + 0.015;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2, false);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      update() {
+        this.velocity.y += 0.05; // Gravity
+        this.x += this.velocity.x;
+        this.y += this.velocity.y;
+        this.alpha -= this.decay;
+      }
+    }
+
+    function createFirework(x, y) {
+      const colors = ['#f43f5e', '#ec4899', '#d946ef', '#a855f7', '#fbbf24', '#10b981', '#3b82f6'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 40; i++) {
+        particles.push(new Particle(x, y, color));
+      }
+    }
+
+    function fireworksLoop() {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.15)'; // Slightly trails
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      // Update particles
+      particles.forEach((particle, index) => {
+        if (particle.alpha <= 0) {
+          particles.splice(index, 1);
+        } else {
+          particle.update();
+          particle.draw();
+        }
+      });
+
+      // Random automatic spawns
+      if (Math.random() < 0.05) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * (canvas.height * 0.6);
+        createFirework(x, y);
+      }
+
+      animationId = requestAnimationFrame(fireworksLoop);
+    }
+
+
+    // ================= SECRET LETTER OVERLAY =================
+    function revealSecretLetter() {
+      const modal = document.getElementById('secretModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      // Sparkle confetti effect
+      confetti({
+        particleCount: 150,
+        spread: 120,
+        colors: ['#fbbf24', '#f59e0b', '#ec4899', '#a855f7']
+      });
+      // Sweet magical sound effect
+      playSweetLullaby();
+    }
+
+    function closeSecretLetter() {
+      document.getElementById('secretModal').classList.add('hidden');
+      document.getElementById('secretModal').classList.remove('flex');
+      playTone(400, 0.1, 'sine');
+    }
+  </script>
+</body>
+</html>
